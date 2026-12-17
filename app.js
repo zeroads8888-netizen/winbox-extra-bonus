@@ -89,8 +89,35 @@ document.querySelector('#try-again').addEventListener('click', () => {
   runSpin();
 });
 
-document.querySelector('#claim-button').addEventListener('click', () => {
-  window.location.assign('https://www.google.com/');
+const privacy = document.querySelector('#analytics');
+privacy.addEventListener('click', (event) => {
+  if (event.target.tagName !== 'BUTTON') return;
+  privacy.hidden = true;
+  if (event.target.value !== 'yes') return;
+  const pixel = window.fbq = window._fbq = function (...args) {
+    if (pixel.callMethod) pixel.callMethod(...args);
+    else pixel.queue.push(args);
+  };
+  pixel.queue = [];
+  pixel.push = pixel;
+  pixel.loaded = true;
+  pixel.version = '2.0';
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  document.head.append(script);
+  pixel('set', 'autoConfig', false, '1780208513076130');
+  pixel('init', '1780208513076130');
+  pixel('track', 'PageView');
+});
+
+document.querySelector('#claim-button').addEventListener('click', (event) => {
+  const go = () => window.location.assign('https://www.google.com/');
+  if (!window.fbq) return go();
+  event.currentTarget.disabled = true;
+  const button = event.currentTarget;
+  setTimeout(() => { button.disabled = false; go(); }, 250);
+  window.fbq('trackCustom', 'ButtonClick', {button: 'CLAIM NOW'});
 });
 
 [winnerModal, failModal].forEach((modal) => {
