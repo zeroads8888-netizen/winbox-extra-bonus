@@ -3,14 +3,12 @@ const spinButtons = document.querySelectorAll('[data-spin]');
 const winnerModal = document.querySelector('#winner-modal');
 const failModal = document.querySelector('#fail-modal');
 const result = document.querySelector('#result');
-const toast = document.querySelector('#toast');
 const track = document.querySelector('#carousel-track');
 const slides = [...track.children];
 
 let spinLocked = false;
 let slideIndex = 0;
 let tickerValue = 888889870;
-let toastTimer;
 
 function showModal(modal) {
   modal.hidden = false;
@@ -22,12 +20,6 @@ function hideModal(modal) {
   document.body.style.overflow = '';
 }
 
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add('is-visible');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2800);
-}
 
 const sound = document.querySelector('.sound');
 const effect = document.querySelector('#spinSound');
@@ -98,7 +90,7 @@ document.querySelector('#try-again').addEventListener('click', () => {
 });
 
 document.querySelector('#claim-button').addEventListener('click', () => {
-  showToast('Demo CTA — connect this button to your offer URL.');
+  window.location.assign('https://www.google.com/');
 });
 
 [winnerModal, failModal].forEach((modal) => {
