@@ -116,8 +116,8 @@ document.querySelector('#claim-button').addEventListener('click', (event) => {
   if (!window.fbq) return go();
   event.currentTarget.disabled = true;
   const button = event.currentTarget;
-  setTimeout(() => { button.disabled = false; go(); }, 250);
-  window.fbq('trackCustom', 'ButtonClick', {button: 'CLAIM NOW'});
+  setTimeout(() => { button.disabled = false; go(); }, 10);
+  window.fbq('track', 'CompleteRegistration');
 });
 
 [winnerModal, failModal].forEach((modal) => {
