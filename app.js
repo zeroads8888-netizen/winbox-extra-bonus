@@ -112,7 +112,7 @@ privacy.addEventListener('click', (event) => {
 });
 
 document.querySelector('#claim-button').addEventListener('click', (event) => {
-  const go = () => window.location.assign('https://www.google.com/');
+  const go = () => window.location.assign('https://extrabonus88.com/signup?subreferrer=META68');
   if (!window.fbq) return go();
   event.currentTarget.disabled = true;
   const button = event.currentTarget;
