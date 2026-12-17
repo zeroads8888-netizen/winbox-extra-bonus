@@ -89,28 +89,6 @@ document.querySelector('#try-again').addEventListener('click', () => {
   runSpin();
 });
 
-const privacy = document.querySelector('#analytics');
-privacy.addEventListener('click', (event) => {
-  if (event.target.tagName !== 'BUTTON') return;
-  privacy.hidden = true;
-  if (event.target.value !== 'yes') return;
-  const pixel = window.fbq = window._fbq = function (...args) {
-    if (pixel.callMethod) pixel.callMethod(...args);
-    else pixel.queue.push(args);
-  };
-  pixel.queue = [];
-  pixel.push = pixel;
-  pixel.loaded = true;
-  pixel.version = '2.0';
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-  document.head.append(script);
-  pixel('set', 'autoConfig', false, '1780208513076130');
-  pixel('init', '1780208513076130');
-  pixel('track', 'PageView');
-});
-
 document.querySelector('#claim-button').addEventListener('click', (event) => {
   const go = () => window.location.assign('https://extrabonus88.com/signup?subreferrer=META68');
   if (!window.fbq) return go();
