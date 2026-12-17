@@ -1,0 +1,269 @@
+:root {
+  color-scheme: dark;
+  --navy: #090e2a;
+  --gold: #fdc865;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-width: 320px; background: var(--navy); }
+
+body {
+  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button { font: inherit; }
+
+.page-shell { width: 100%; display: flex; justify-content: center; }
+
+.hero {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  overflow: hidden;
+  aspect-ratio: 1920 / 1400;
+}
+
+.hero-background,
+.hero-background img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-background img { object-fit: cover; }
+
+.hero-top {
+  position: absolute;
+  top: 3vw;
+  left: 4.5%;
+  width: 91%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-copy,
+.wheel-stage { width: 50%; }
+
+.hero-copy { position: relative; }
+.brand { position:absolute; top:-5%; left:24%; width:26%; height:18%; background:radial-gradient(ellipse,#090d1b 65%,transparent 72%); display:grid; place-items:center; }
+.brand img { position:absolute; width:32%; clip-path:polygon(16.5% 68%,16.5% 20%,18% 16%,22% 13%,26% 12.2%,74% 12.2%,79% 14%,82% 17%,83% 21%,83% 68%,88% 68%,89% 71%,98% 70%,93% 78%,99% 85%,89% 87%,87% 89%,81% 88%,80% 86%,20% 86%,19% 88%,13% 89%,10% 87%,1% 85%,6% 78%,2% 70%,11% 71%,12% 68%); }
+.coins { pointer-events:none; }
+.coins ellipse { fill:url(#bronze); }
+.coins text { text-anchor:middle; dominant-baseline:central; font-weight:1000; fill:#a45909; stroke:#834100; stroke-width:1; }
+.hero-copy .brand img {width:59%}
+@media(max-width:767px){ .brand {top:-4%; height:16%;left:24%;width:27%} }
+
+.zeus { display: block; width: 100%; height: auto; }
+
+.sparkle {
+  position: absolute;
+  width: 43%;
+  left: 2%;
+  top: 69%;
+  animation: sparkle 1.8s ease-in-out infinite;
+}
+
+.wheel-stage {
+  position: relative;
+  margin-top: 6vw;
+  aspect-ratio: 1 / 0.865;
+}
+
+.wheel-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.jackpot-art {
+  position: absolute;
+  z-index: 3;
+  width: 65%;
+  left: 17.5%;
+  top: -15.5%;
+}
+
+.jackpot-value {
+  position: absolute;
+  z-index: 4;
+  top: -7.4%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: var(--gold);
+  font-size: clamp(1.5rem, 2.7vw, 3.3rem);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 0 #4f2501;
+}
+
+.wheel-wrap {
+  position: absolute;
+  z-index: 1;
+  width: 67%;
+  left: 16.5%;
+  top: 10.5%;
+}
+
+.wheel { display: block; width: 100%; height: auto; }
+
+.spin-badge {
+  position: relative;
+  z-index: 5;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.spin-badge:hover { filter: brightness(1.08); transform: scale(1.04); }
+.spin-badge:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 999px; }
+.spin-badge img { display: block; width: 100%; }
+
+.spin-badge-top {
+  position: absolute;
+  z-index: 6;
+  top: -22%;
+  left: 25%;
+  width: 50%;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.spin-cta {
+  position: absolute;
+  z-index: 6;
+  left: 25%;
+  top: 104%;
+  width: 50%;
+  text-align: center;
+}
+
+.spin-cta p {
+  margin: -1px 0 0;
+  color: #fff;
+  font-size: clamp(0.65rem, 1vw, 1rem);
+  font-weight: 700;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.hero-bottom {
+  position: absolute;
+  left: 4.5%;
+  bottom: 1%;
+  width: 91%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.player-panel { width: 30%; margin-left: 10%; }
+.player-panel h2 {
+  margin: 0 0 0.7vw;
+  color: #fff;
+  font-size: clamp(0.8rem, 1.35vw, 1.5rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.carousel { position: relative; width: 100%; }
+.carousel-window { overflow: hidden; width: 100%; }
+.carousel-track { display: flex; transition: transform 450ms ease; }
+.carousel-track img { flex: 0 0 100%; display: block; width: 100%; height: auto; }
+
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 2.2rem;
+  height: 4rem;
+  transform: translateY(-50%);
+  border: 0;
+  color: #fff;
+  background: transparent;
+  font-size: 3rem;
+  line-height: 1;
+  cursor: pointer;
+  text-shadow: 0 2px 5px #000;
+}
+
+.carousel-control:hover { color: var(--gold); }
+.carousel-control.prev { left: -2.4rem; }
+.carousel-control.next { right: -2.4rem; }
+
+.footer-art { width: 45%; height: auto; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 18, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.modal-backdrop[hidden] { display: none; }
+
+.modal-card { position: relative; width: min(92vw, 920px); display: flex; justify-content: center; }
+.modal-art { display: block; width: 100%; height: auto; }
+.winner-card .modal-art { width: 85%; }
+.modal-cta { position: absolute; left: 50%; bottom: 1.5%; width: 45%; transform: translateX(-50%); padding: 0; border: 0; background: transparent; cursor: pointer; animation: pulse 1s ease-in-out infinite; }
+.fail-card .modal-cta { width: 50%; bottom: 0; }
+.modal-cta img { display: block; width: 100%; }
+.modal-close { position: absolute; top: 0; right: 4%; border: 0; color: #fff; background: transparent; font-size: 2rem; cursor: pointer; text-shadow: 0 2px 4px #000; }
+.modal-close:hover { color: var(--gold); }
+
+.toast { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30; max-width: min(90vw, 380px); padding: 0.8rem 1rem; border: 1px solid rgba(253, 200, 101, 0.45); border-radius: 999px; color: #fff; background: rgba(18, 21, 52, 0.94); font-size: 0.82rem; box-shadow: 0 8px 25px rgba(0,0,0,.3); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 180ms ease, transform 180ms ease; }
+.toast.is-visible { opacity: 1; transform: translateY(0); }
+
+.is-spinning { animation: spin-win 2.5s cubic-bezier(.12,.75,.15,1) forwards; transform-origin: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes sparkle { 0%,100% { opacity: .82; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes spin-win { from { transform: rotate(0); } to { transform: rotate(2665deg); } }
+
+@media (max-width: 767px) {
+  .hero { aspect-ratio: 1080 / 3100; }
+  .hero-top { top: 3vw; left: 4%; width: 92%; display: flex; flex-direction: column; align-items: center; }
+  .hero-copy, .wheel-stage { width: 100%; }
+  .sparkle { width: 87%; left: 4%; top: 67%; }
+  .wheel-stage { margin-top: 20vw; aspect-ratio: 826 / 714; }
+  .spin-badge-top { top: -19vw; }
+  .wheel-frame { top: 10vw; }
+  .jackpot-art { top: -5vw; }
+  .jackpot-value { top: 2vw; font-size: 5.6vw; line-height: 1.4; }
+  .wheel-wrap { top: 18vw; }
+  .spin-cta { top: 82vw; }
+  .spin-cta p { display: none; }
+  .hero-bottom { left: 4%; bottom: 2vw; width: 92%; height: 62vw; display: flex; flex-direction: column; justify-content: space-between; }
+  .player-panel { width: 74%; margin: 0; }
+  .player-panel h2 { margin-bottom: 1vw; font-size: 1rem; }
+  .footer-art { width: 85%; }
+  .carousel-control.prev { left: -2.1rem; }
+  .carousel-control.next { right: -2.1rem; }
+  .modal-card { width: min(100%, 72dvh); }
+  .winner-card .modal-art { width: 100%; }
+  .winner-card .modal-cta, .fail-card .modal-cta { width: 50%; bottom: 3%; }
+  .modal-close { top: -0.3rem; right: 1%; }
+}
+.modal-cta { animation: none; }
+.modal-cta img, .spin-cta button { animation: pulse 1s ease-in-out infinite; }
+.spin-cta button { width: 100%; display: block; }
+.sound { position:absolute; top:2vw; right:2vw; z-index:9; background:#081331dd; color:#ffda80; border:1px solid; border-radius:50%; width:40px; height:40px; font-size:19px; cursor:pointer; }
+@media (min-width:768px) {
+  .spin-badge-top { display:none; }
+  .wheel-stage { margin-top:0; }
+  .spin-cta { top:97%; }
+  .modal-card { max-width:80dvh; }
+}

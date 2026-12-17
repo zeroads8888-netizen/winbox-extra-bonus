@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080c28" />
+    <title>WINBOX Extra Bonus • 200 Free Spins</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" aria-label="WINBOX Extra Bonus">
+        <picture class="hero-background" aria-hidden="true">
+          <source media="(max-width: 767px)" srcset="./public/assets/bg-mobile.jpg" />
+          <img src="./public/assets/bg.jpg" alt="" />
+        </picture>
+
+        <button class="sound" aria-label="Music" aria-pressed="false">♫</button>
+        <audio id="spinSound" src="./public/assets/spin.mp3" preload="auto"></audio>
+        <audio id="winSound" src="./public/assets/music.mp3" preload="auto"></audio>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <img class="zeus" src="./public/assets/zues.png" alt="" />
+            <div class="brand"><img src="./public/assets/winbox.png" alt="WINBOX Extra Bonus"></div>
+            <img class="sparkle" src="./public/assets/sparkle.png" alt="" />
+          </div>
+
+          <div class="wheel-stage" aria-label="Lucky wheel">
+            <button class="spin-badge spin-badge-top" type="button" data-spin aria-label="Spin now">
+              <img src="./public/assets/spin-now.png" alt="Spin now" />
+            </button>
+
+            <img class="wheel-frame" src="./public/assets/frame.png" alt="" />
+            <svg class="wheel-frame coins" viewBox="0 0 826 714" aria-label="EB">
+              <defs>
+                <linearGradient id="bronze" x2="0" y2="1"><stop stop-color="#fff2df"/><stop offset=".5" stop-color="#f9d299"/><stop offset="1" stop-color="#d98a24"/></linearGradient>
+                <radialGradient id="gold" cx=".33" cy=".3" r=".75"><stop stop-color="#fff8ab"/><stop offset=".68" stop-color="#ffcf32"/><stop offset="1" stop-color="#c35a00"/></radialGradient>
+              </defs>
+              <g transform="translate(107 166) rotate(-29)"><ellipse rx="31" ry="50"/><text transform="rotate(25) skewX(23)" font-size="27">EB</text></g>
+              <g transform="translate(127 526) rotate(45)"><ellipse rx="24" ry="44"/><text transform="rotate(-22) skewX(-17)" font-size="21">EB</text></g>
+              <g transform="translate(699 555) rotate(35)"><ellipse rx="36" ry="66"/><text transform="rotate(-19) skewX(-14)" font-size="35">EB</text></g>
+              <g transform="translate(415 345)"><circle r="50" fill="url(#gold)"/><text font-size="44" style="fill:#d97700;stroke:#c66b00">EB</text></g>
+            </svg>
+            <img class="jackpot-art" src="./public/assets/jackpot.png" alt="" />
+            <p class="jackpot-value" aria-live="polite">RM<span id="result">8,888,898.70</span></p>
+
+            <div class="wheel-wrap">
+              <img class="wheel" src="./public/assets/wheel.png" alt="Prize wheel" />
+            </div>
+
+            <div class="spin-cta">
+              <button class="spin-badge" type="button" data-spin aria-label="Spin now">
+                <img src="./public/assets/spin-now.png" alt="Spin now" />
+              </button>
+              <p>You still have 1 chance left.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <section class="player-panel" aria-labelledby="player-title">
+            <h2 id="player-title">EB PLAYER HIGHLIGHTS</h2>
+            <div class="carousel" aria-roledescription="carousel" aria-label="Recent players">
+              <button class="carousel-control prev" type="button" aria-label="Previous player">‹</button>
+              <div class="carousel-window">
+                <div class="carousel-track" id="carousel-track">
+                  <img src="./public/assets/record/1.png" alt="Recent player record 1" />
+                  <img src="./public/assets/record/2.png" alt="Recent player record 2" />
+                  <img src="./public/assets/record/3.png" alt="Recent player record 3" />
+                  <img src="./public/assets/record/4.png" alt="Recent player record 4" />
+                  <img src="./public/assets/record/5.png" alt="Recent player record 5" />
+                  <img src="./public/assets/record/6.png" alt="Recent player record 6" />
+                </div>
+              </div>
+              <button class="carousel-control next" type="button" aria-label="Next player">›</button>
+            </div>
+          </section>
+          <img class="footer-art" src="./public/assets/footer.png" alt="Gaming license, providers and payment methods" />
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="winner-modal" role="dialog" aria-modal="true" aria-labelledby="winner-title" hidden>
+      <div class="modal-card winner-card">
+        <img class="modal-art" src="./public/assets/win-pop.png" alt="Congratulations, you won" />
+        <h2 id="winner-title" class="sr-only">Congratulations, you won</h2>
+        <button class="modal-cta" type="button" id="claim-button" aria-label="Claim now">
+          <img src="./public/assets/cta.png" alt="Claim now" />
+        </button>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="fail-modal" role="dialog" aria-modal="true" aria-labelledby="fail-title" hidden>
+      <div class="modal-card fail-card">
+        <img class="modal-art" src="./public/assets/fail-pop.png" alt="Try again" />
+        <h2 id="fail-title" class="sr-only">Try again</h2>
+        <button class="modal-cta" type="button" id="try-again" aria-label="Spin again">
+          <img src="./public/assets/spin-again.png" alt="Spin again" />
+        </button>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Demo CTA — connect this button to your offer URL.</div>
+    <script src="./app.js"></script>
+  </body>
+</html>
