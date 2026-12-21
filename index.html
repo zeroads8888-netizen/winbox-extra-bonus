@@ -1,31 +1,48 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WINBOX • Extra Bonus Preview</title>
+<title>WINBOX • Extra Bonus</title>
 <style>
 body{margin:0;background:radial-gradient(ellipse,#105bd4,#021139 80%);display:grid;place-items:center;height:100dvh}
 main{position:relative;width:min(100vw,62.54dvh);box-shadow:0 0 55px #0008}
 img{display:block;width:100%;max-height:100dvh;filter:url(#soft-light) saturate(.95)}
 main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 42.5%,#061d5426 43.5%,transparent 44.7% 57.6%,#061d5426 58.7%,transparent 59.8% 73%,#061d5426 74.1%,transparent 75.3% 88.5%,#061d5426 89.6%,transparent 91%)}
-button{cursor:pointer}
-main button{position:absolute;left:1%;width:98%;height:15%;background:none;border:0;border-radius:6%/25%}
-main button:hover,main button:focus-visible{box-shadow:inset 0 0 18px #fff9}
-dialog{background:#08236a;color:white;border:2px solid gold;border-radius:20px;text-align:center;font:16px Arial;width:min(72vw,320px)}
-dialog::backdrop{background:#001036bb}
-dialog button{background:gold;border:none;border-radius:30px;padding:10px 30px;font-weight:bold}
+
+main a{position:absolute;left:1%;width:98%;height:15%;background:none;border:0;border-radius:6%/25%}
+main a:hover,main a:focus-visible{box-shadow:inset 0 0 18px #fff9}
+
+
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="soft-light" color-interpolation-filters="sRGB"><feComponentTransfer>
 <feFuncR type="table" tableValues="0 .25 .5 .75 .95"/>
 <feFuncG type="table" tableValues="0 .25 .5 .75 .95"/>
 <feFuncB type="table" tableValues="0 .25 .5 .75 .95"/>
 </feComponentTransfer></filter></svg>
+<!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1780208513076130');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1780208513076130&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
 <main><img src="stream.png" alt="WINBOX Extra Bonus">
-<button style="top:43.4%" aria-label="Register & get free RM25"></button>
-<button style="top:58.8%" aria-label="VIP Lucky Draw"></button>
-<button style="top:74.2%" aria-label="Evening live stream with our hosts"></button></main>
-<dialog><h2></h2><p>Preview only</p><form method="dialog"><button>Close</button></form></dialog>
+<a href="https://extrabonus88.com/signup?subreferrer=META68" style="top:43.4%" aria-label="Register & get free RM25 — Register"></a>
+<a href="https://extrabonus88.com/signup?subreferrer=META68" style="top:58.8%" aria-label="VIP Lucky Draw — Register"></a>
+<a href="https://extrabonus88.com/signup?subreferrer=META68" style="top:74.2%" aria-label="Evening live stream with our hosts — Register"></a></main>
 <script>
-for(const b of document.querySelectorAll('main button')) b.onclick=()=>{
- document.querySelector('h2').textContent=b.getAttribute('aria-label');
- document.querySelector('dialog').showModal();
+for(const link of document.querySelectorAll('main a')){
+  link.addEventListener('click', () => {
+    window.fbq?.('trackCustom','ButtonClick',{button:link.getAttribute('aria-label')});
+  });
 }
 </script></html>
