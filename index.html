@@ -66,7 +66,7 @@ section img{display:block;width:100%;margin-bottom:22px}
 <script>
 for(const link of document.querySelectorAll('main .cta')){
   link.addEventListener('click', () => {
-    window.fbq?.('trackCustom','ButtonClick',{button:link.getAttribute('aria-label')});
+    window.fbq?.('track','CompleteRegistration',{button:link.getAttribute('aria-label')});
   });
 }
 </script></body></html>
